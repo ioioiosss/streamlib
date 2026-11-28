@@ -18,10 +18,10 @@ int main() {
   auto cb = [](const streamtosink::const_packet_data_t data){
     std::cout << "data size: " << data.size() << "\n";
   };
-  auto cb_sink = std::make_shared<streamtosink::sinks::callback_sink>(filter_ip, cb);
+  auto cb_sink = std::make_shared<streamtosink::sinks::callback_sink>(cb);
   
   // add sink to the streamer
-  s.add_sink(cb_sink);
+  s.add_sink(filter_ip, cb_sink);
 
   // a new package arrived via the network
   std::vector<std::byte> packet1{std::byte{0x11}, std::byte{0x22}, std::byte{0x33}};
