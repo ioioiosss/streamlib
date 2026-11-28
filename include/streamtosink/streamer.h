@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <utility>
 
 #include "sinks/base_sink.h"
 
@@ -22,8 +23,8 @@ public:
     , sinks_() {}
 
 
-  // add new sink to the sink list
-  void add_sink(sink_ptr);
+  // add new pair (ip, sink) to the sink list
+  void add_sink(ipv4_t, sink_ptr);
 
   // remove sink from the sink list
   void remove_sink(sink_ptr);
@@ -35,7 +36,7 @@ private:
 
   ipv4_t mcast_addr_;
   unsigned short mcast_port_;
-  std::vector<sink_ptr> sinks_;
+  std::vector<std::pair<ipv4_t, sink_ptr>> sinks_;
 };
 
 
