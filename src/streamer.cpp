@@ -8,11 +8,9 @@ void streamer::add_sink(ipv4_t filter_ip, sink_ptr sink) {
 
 
 void streamer::remove_sink(sink_ptr sink) {
-  for (std::size_t i = 0; i < sinks_.size(); ++i) {
-    if (sinks_[i].second == sink) {
-      sinks_.erase(sinks_.begin() + i);
-    }
-  }
+  std::erase_if(sinks_, [sink](const auto& entry) {
+    return entry.second == sink;
+  });
 }
 
 void streamer::on_packet(ipv4_t ip, const_packet_data_t data) {
