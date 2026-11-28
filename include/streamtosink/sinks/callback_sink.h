@@ -15,9 +15,8 @@ namespace sinks {
 
 class callback_sink : public sink_ifs {
 public:
-  explicit callback_sink(ipv4_t filter_ip, const packet_callback &cb)
-    : sink_ifs{filter_ip}
-    , cb_{cb} {}
+  explicit callback_sink(const packet_callback &cb)
+    : cb_{cb} {}
 
   void on_packet(const_packet_data_t data) override { cb_(data); };
 
