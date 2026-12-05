@@ -11,6 +11,7 @@ project(streamtosink LANGUAGES C CXX VERSION 0.0.1)
 #----------------------------------------------------------------------------------------
 
 find_package(asio)
+find_package(GTest REQUIRED)
 
 #----------------------------------------------------------------------------------------
 # The library itself and usage example
@@ -66,3 +67,10 @@ target_compile_features(streamtosink
 PRIVATE
   cxx_std_20
 )
+
+
+#----------------------------------------------------------------------------------------
+# Tests
+#----------------------------------------------------------------------------------------
+
+include_directories(tests)
