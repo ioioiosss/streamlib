@@ -3,26 +3,14 @@
 using namespace streamtosink;
 
 void streamer::add_sink(ipv4_t filter_ip, sink_ptr sink) {
-  sinks_.push_back( {filter_ip, sink} );
+  router_.add_sink(filter_ip, sink);
 }
 
 
 void streamer::remove_sink(sink_ptr sink) {
-  std::erase_if(sinks_, [sink](const auto& entry) {
-    return entry.second == sink;
-  });
+  router_.remove_sink(sink);
 }
 
 void streamer::on_packet(ipv4_t ip, const_packet_data_t data) {
-  for (const auto &[filter_ip, sink] : sinks_) {
-    if (filter_ip == ip) {
-      sink->on_packet(data);
-    }
-  }
-}
-
-#include <iostream>
-// just an example 
-void streamer::connect_() {
-  std::cout << mcast_addr_ << mcast_port_;
+  router_.on_packet(ip, data);
 }

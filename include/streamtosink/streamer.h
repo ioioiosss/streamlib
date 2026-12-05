@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "sinks/base_sink.h"
+#include "router.h"
 
 namespace streamtosink {
 
@@ -20,7 +21,7 @@ public:
   streamer(ipv4_t mcast_addr, unsigned short mcast_port)
     : mcast_addr_(mcast_addr)
     , mcast_port_(mcast_port)
-    , sinks_() {}
+    , router_() {}
 
 
   // add new pair (ip, sink) to the sink list
@@ -49,7 +50,8 @@ private:
 
   ipv4_t mcast_addr_;
   unsigned short mcast_port_;
-  std::vector<std::pair<ipv4_t, sink_ptr>> sinks_;
+
+  router router_;
 };
 
 
