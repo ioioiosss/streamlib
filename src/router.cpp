@@ -23,3 +23,8 @@ void router::on_packet(ipv4_t src_ip, const_packet_data_t data) const {
     }
   }
 }
+
+
+std::size_t router::size() const {
+  return sinks_.size();
+}

@@ -24,6 +24,9 @@ public:
     // note: `data` is only guaranteed to be valid for the duration of this call.
     void on_packet(ipv4_t src_ip, const_packet_data_t data) const;
 
+    // it useful for testing purpose to return the size of sinks array 
+    std::size_t size() const;
+
 private:
   std::vector<std::pair<ipv4_t, sink_ptr>> sinks_;
 };
