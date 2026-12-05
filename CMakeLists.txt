@@ -18,6 +18,7 @@ find_package(asio)
 add_library(streamtosink_lib
   src/streamer.cpp
   src/asio_receiver.cpp
+  src/router.cpp
 )
 
 target_include_directories(streamtosink_lib
