@@ -59,6 +59,7 @@ add_executable(streamtosink
 target_link_libraries(streamtosink
 PRIVATE
   streamtosink_lib
+  asio::asio
 )
 
 target_compile_features(streamtosink
